@@ -1,5 +1,3 @@
-import { Button } from '@repo/ui/components/button'
-
 export default function PoolsPage() {
   return (
     <div className="container mx-auto">
