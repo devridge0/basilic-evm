@@ -1,12 +1,12 @@
 {
-  "extends": "@repo/tsconfig/react-library.json",
+  "extends": "@repo/tsconfig/next.json",
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
-      "@repo/supabase/*": ["./src/*"]
+      "@repo/next/*": ["./src/*"]
     }
   },
   "include": ["."],
