@@ -1,4 +1,4 @@
-# Web
+# NextJS with Thirdweb Connect
 
 ## Overview
 
@@ -12,6 +12,8 @@ The web app is built with Next.js 15 and follows a performance-optimized archite
 - Code organization by route and feature
 - Next.js 15's new Turbopack for faster builds
 - React Server Components for improved performance
+- Secure wallet authentication with Thirdweb Auth
+- Modern wallet connection UI with Thirdweb Connect
 
 ## Architectural Principles
 
@@ -121,6 +123,46 @@ Features:
 - Form validation using zod schemas
 - Centralized error logging with Sentry
 
+### Wallet Connection & Authentication
+
+The application uses Thirdweb Connect for wallet connection and authentication:
+
+```typescript
+const thirdwebAuth = createAuth({
+  domain: process.env.NEXT_PUBLIC_THIRDWEB_AUTH_DOMAIN || '',
+  adminAccount: privateKeyToAccount({ client, privateKey }),
+  client: client,
+})
+
+export function ConnectButton() {
+  return (
+    <ConnectButton
+      client={client}
+      auth={{
+        isLoggedIn: async (address) => {
+          return await isLoggedIn()
+        },
+        doLogin: async (params) => {
+          await login(params)
+        },
+        getLoginPayload: async ({ address }) =>
+          generatePayload({ address }),
+        doLogout: async () => {
+          await logout()
+        },
+      }}
+    />
+  )
+}
+```
+
+Benefits:
+- Secure authentication using Thirdweb Auth
+- Modern, user-friendly wallet connection UI
+- Support for multiple wallet providers
+- Server-side session management with JWT
+- Type-safe contract interactions via viem/wagmi
+
 ## Tech Stack
 
 - [Next.js](https://nextjs.org) 14
@@ -130,6 +172,9 @@ Features:
 - [shadcn/ui](https://ui.shadcn.com)
   - Tailwind CSS
   - Radix UI primitives
+- [Thirdweb](https://thirdweb.com)
+  - Wallet connection UI
+  - Authentication
 - [viem](https://viem.sh)
   - Type-safe Ethereum interface
 - [wagmi](https://wagmi.sh)
@@ -148,11 +193,27 @@ Features:
 - pnpm
 - Git
 
+### Environment Variables
+
+```bash
+# Thirdweb Auth
+NEXT_PUBLIC_THIRDWEB_AUTH_DOMAIN="..."
+NEXT_PUBLIC_THIRDWEB_CLIENT_ID="..."
+THIRDWEB_SECRET_KEY="..."
+AUTH_PRIVATE_KEY="0x..."  # for JWT signing
+```
+
 ### Quick Start
 
 ```bash
 # Install dependencies
 pnpm install
+
+# Copy environment variables
+cp .env-sample .env
+
+# Add your Thirdweb credentials to .env
+# Get them at https://thirdweb.com/create-api-key
 
 # Start development server
 pnpm dev
